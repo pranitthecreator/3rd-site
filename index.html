@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forbidden Challenge Chat</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #232526, #414345);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #ff3f6c;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .chat-box {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      height: 350px;
+      overflow-y: auto;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    .message {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 12px 18px;
+      border-radius: 12px;
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+    .user-input {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 600px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #ff3f6c;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<h1>Forbidden Challenge Chat</h1>
+
+<div class="chat-box" id="chatBox">
+  <div class="message">?? Stranger: Welcome. Are you brave enough to try the challenge?</div>
+</div>
+
+<div class="user-input">
+  <input type="text" id="userInput" placeholder="Type your answer here..." />
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+  const chatBox = document.getElementById('chatBox');
+  const userInput = document.getElementById('userInput');
+
+  const riddles = [
+    { question: "What has hands but can't clap?", answer: "Clock" },
+    { question: "What has many teeth but can't bite?", answer: "Comb" },
+    { question: "What is so fragile that just saying its name breaks it?", answer: "Silence" },
+    { question: "Who can shave 25 times a day but still have a beard?", answer: "A barber" },
+    { question: "What is harder to catch the faster you run?", answer: "Your breath" },
+    { question: "Every night I’m told what to do, and each morning I do what I’m told. But I still don’t escape your scold. What am I?", answer: "Alarm clock" },
+    { question: "What gets wet while drying?", answer: "A towel" },
+    { question: "I follow you all the time and copy your every move, but you can’t touch me or catch me. What am I?", answer: "Your shadow" },
+    { question: "People buy me to eat but never eat me. What am I?", answer: "Plates and cutlery" },
+    { question: "I’m tall when I’m young and I’m short when I’m old. What am I?", answer: "A candle" },
+    // Add more riddles here...
+  ];
+
+  let step = 0;
+
+  const messages = [
+    "?? Stranger: Type the first word that comes to your mind!",
+    "?? Stranger: Pick a number between 1 and 10...",
+    "?? Stranger: Solve this mini riddle: What has keys but can't open locks?",
+    "?? Stranger: Almost done! Are you ready to see the next secret?"
+  ];
+
+  function sendMessage() {
+    const value = userInput.value.trim();
+    if (value === "") return;
+
+    // Show user's message
+    const userMsg = document.createElement('div');
+    userMsg.className = 'message';
+    userMsg.textContent = "You: " + value;
+    chatBox.appendChild(userMsg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    userInput.value = "";
+
+    // Handle user response
+    if (value.toLowerCase() === "no") {
+      setTimeout(() => {
+        const encouragementMsg = document.createElement('div');
+        encouragementMsg.className = 'message';
+        encouragementMsg.textContent = "?? Stranger: Try, you will like it!";
+        chatBox.appendChild(encouragementMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 800);
+    } else {
+      // Show next challenge
+      if (step < messages.length) {
+        setTimeout(() => {
+          const msg = document.createElement('div');
+          msg.className = 'message';
+          msg.textContent = messages[step];
+          chatBox.appendChild(msg);
+          chatBox.scrollTop = chatBox.scrollHeight;
+          step++;
+        }, 800);
+      } else {
+        // Final step → reveal button
+        setTimeout(() => {
+          const revealBtn = document.createElement('button');
+          revealBtn.textContent = "Reveal the Next Challenge";
+          revealBtn.onclick = () => {
+            window.location.href = "https://4thsite.vercel.app"; // Site 4
+          };
+          chatBox.appendChild(revealBtn);
+          chatBox.scrollTop = chatBox.scrollHeight;
+          document.querySelector('.user-input').style.display = 'none';
+        }, 800);
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
